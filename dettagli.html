@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dettagli — Cena delle Quinte e Quarte — ITIS Da Vinci Carpi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo"><a href="index.html">ITIS Da Vinci · Carpi</a></div>
+    <ul class="nav-links">
+      <li><a href="index.html">L'evento</a></li>
+      <li><a href="dettagli.html" class="active">Dettagli</a></li>
+      <li><a href="iscriviti.html">Iscriviti</a></li>
+    </ul>
+  </nav>
+
+  <!-- DETAILS SECTION -->
+  <section class="inner-page-section" id="dettagli">
+    <div class="container">
+      <div class="section-label">Dettagli</div>
+      <h2 class="section-title">Tutto quello che devi sapere</h2>
+
+      <p
+        style="color: var(--muted); font-size: 1.05rem; font-weight: 300; max-width: 650px; margin-bottom: 2.5rem; line-height: 1.8;">
+        Ecco tutte le informazioni organizzative relative alla serata. Ricordati che la prenotazione è obbligatoria e i
+        posti sono limitati per garantire la migliore esperienza possibile a tutti i partecipanti.
+      </p>
+
+      <div class="map-container" style="margin-bottom: 3rem; border: 1px solid var(--border); padding: 0.5rem; background: var(--bg2);">
+        <iframe 
+          src="https://maps.google.com/maps?q=Ristorante%20Come%20Una%20Volta%20Correggio&t=&z=14&ie=UTF8&iwloc=&output=embed" 
+          width="100%" 
+          height="400" 
+          style="border:0; filter: grayscale(100%) invert(95%) contrast(85%) hue-rotate(180deg);" 
+          allowfullscreen="" 
+          loading="lazy">
+        </iframe>
+      </div>
+
+      <div class="details-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; text-align: left;">
+        
+        <div class="info-block" style="background: var(--bg2); padding: 2rem; border: 0.5px solid var(--border);">
+          <h3 style="color: var(--gold); margin-bottom: 1rem; font-family: var(--serif); font-size: 1.5rem;">Pagamento e Quota</h3>
+          <p style="color: var(--muted); line-height: 1.8; margin-bottom: 0;">
+            Il costo della serata è di <strong style="color: var(--text);">25€ a persona</strong>.<br><br>
+            Per completare ufficialmente l'iscrizione, la quota dovrà essere consegnata in contanti esclusivamente al <strong>proprio rappresentante di classe</strong>, che si occuperà di raccogliere i soldi e consegnarli agli organizzatori.
+          </p>
+        </div>
+
+        <div class="info-block" style="background: var(--bg2); padding: 2rem; border: 0.5px solid var(--border);">
+          <h3 style="color: var(--gold); margin-bottom: 1rem; font-family: var(--serif); font-size: 1.5rem;">Indicazioni stradali</h3>
+          <p style="color: var(--text); line-height: 1.6; margin-bottom: 1.5rem;">
+            <strong>Ristorante Come Una Volta</strong><br>
+            Comune di Correggio (RE)<br><br>
+            <span style="color: var(--muted);">Ampio parcheggio gratuito disponibile all'esterno della struttura.</span>
+          </p>
+          <a href="https://maps.google.com/?q=Correggio" target="_blank" class="btn btn-outline" style="padding: 0.6rem 1.2rem; font-size: 0.9rem;">Apri in Maps ↗</a>
+        </div>
+        
+      </div>
+
+      <div
+        style="margin-top: 4rem; text-align: center; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+        <a href="iscriviti.html" class="btn btn-gold">Procedi all'Iscrizione</a>
+        <a href="index.html" class="btn btn-outline">Torna alla Home</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">Cena delle Quinte e Quarte</div>
+    <p>ITIS Leonardo Da Vinci · Carpi · Classe 2026</p>
+    <p style="margin-top:0.5rem;">Ristorante Come Una Volta · Correggio · 26 Maggio 2026</p>
+  </footer>
+
+</body>
+
+</html>

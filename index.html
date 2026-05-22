@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cena delle Quinte e Quarte — ITIS Da Vinci Carpi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo"><a href="index.html">ITIS Da Vinci · Carpi</a></div>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">L'evento</a></li>
+      <li><a href="dettagli.html">Dettagli</a></li>
+      <li><a href="iscriviti.html">Iscriviti</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-lines"></div>
+
+    <div class="hero-content">
+      <span class="hero-label">ITIS Leonardo Da Vinci · Carpi · 2026</span>
+
+      <h1 class="hero-title">
+        Cena delle
+        <em>Quinte e Quarte</em>
+      </h1>
+
+      <p class="hero-subtitle">Un'ultima sera tutti insieme, prima di volare.</p>
+
+      <div class="hero-meta">
+        <div class="hero-meta-item">
+          <span class="val">26 Mag</span>
+          <span class="lbl">Martedì</span>
+        </div>
+        <div class="divider"></div>
+        <div class="hero-meta-item">
+          <span class="val">19:00</span>
+          <span class="lbl">Inizio</span>
+        </div>
+        <div class="divider"></div>
+        <div class="hero-meta-item">
+          <span class="val">25€</span>
+          <span class="lbl">Tutto incluso</span>
+        </div>
+        <div class="divider"></div>
+        <div class="hero-meta-item">
+          <span class="val">Correggio</span>
+          <span class="lbl">Come Una Volta</span>
+        </div>
+      </div>
+
+      <div class="cta-group">
+        <a href="iscriviti.html" class="btn btn-gold">Iscriviti ora</a>
+        <a href="#evento" class="btn btn-outline">Scopri di più</a>
+      </div>
+    </div>
+
+    <div class="scroll-indicator">
+      <span>Scorri</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="evento">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-text">
+          <div class="section-label">L'evento</div>
+          <h2 class="section-title">Una serata indimenticabile per le classi quarte e quinte</h2>
+
+          <p>Dopo il successo dell'anno scorso, l'ITIS Da Vinci di Carpi torna con un evento ancora più speciale: una
+            cena all'aperto pensata per celebrare chi sta per affrontare gli esami di maturità.</p>
+
+          <p>Musica dal vivo, animazione, sfide tra le classi con premi speciali in palio. Una serata che vale il
+            ricordo di un'intera carriera scolastica.</p>
+
+          <blockquote class="about-highlight">
+            "Un momento per festeggiare tutti insieme — studenti e docenti — prima di scrivere il prossimo capitolo."
+          </blockquote>
+
+          <p>L'evento è aperto a tutti gli studenti delle classi quarte e quinte con la possibilità di coinvolgere anche i propri
+            professori. Dai spazio alla notte più indimenticabile dell'anno come si deve.</p>
+        </div>
+
+        <div>
+          <div class="features-grid">
+            <div class="feature">
+              <span class="feature-icon">🍽️</span>
+              <h3>Cena all'aperto</h3>
+              <p>Menu completo in una location suggestiva, sotto le stelle di maggio.</p>
+            </div>
+            <div class="feature">
+              <span class="feature-icon">🎵</span>
+              <h3>Musica & DJ</h3>
+              <p>Animazione e musica dal vivo per tutta la serata fino alle 00:30.</p>
+            </div>
+            <div class="feature">
+              <span class="feature-icon">🏆</span>
+              <h3>Sfide tra classi</h3>
+              <p>Competizioni e giochi tra tavoli con bottiglie di vino in palio.</p>
+            </div>
+            <div class="feature">
+              <span class="feature-icon">👩‍🏫</span>
+              <h3>Prof. invitati</h3>
+              <p>Anche i tuoi docenti possono partecipare. Un addio come si deve.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">Cena delle Quinte e Quarte</div>
+    <p>ITIS Leonardo Da Vinci · Carpi · Classe 2026</p>
+    <p style="margin-top:0.5rem;">Ristorante Come Una Volta · Correggio · 26 Maggio 2026</p>
+  </footer>
+
+  <script>
+    // Smooth nav scroll for local anchors
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        e.preventDefault();
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) target.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+  </script>
+</body>
+
+</html>

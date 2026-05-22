@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iscriviti — Cena delle Quinte e Quarte — ITIS Da Vinci Carpi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo"><a href="index.html">ITIS Da Vinci · Carpi</a></div>
+    <ul class="nav-links">
+      <li><a href="index.html">L'evento</a></li>
+      <li><a href="dettagli.html">Dettagli</a></li>
+      <li><a href="iscriviti.html" class="active">Iscriviti</a></li>
+    </ul>
+  </nav>
+
+  <!-- REGISTRATION SECTION -->
+  <section class="inner-page-section" id="iscrizioni">
+    <div class="container">
+      <div style="text-align:center; max-width: 600px; margin: 0 auto;">
+        <div class="section-label" style="justify-content:center;">Prenota il tuo posto</div>
+        <h2 class="section-title">Iscriviti alla Cena delle Quinte e Quarte</h2>
+        <p style="color:var(--muted); font-size:0.95rem; line-height:1.7;">Compila il form per prenotare il tuo posto.
+          Riceverai una conferma via email con i dettagli sul pagamento e il menu.</p>
+      </div>
+
+      <div class="form-wrapper">
+
+        <!-- SUCCESS STATE -->
+        <div class="success-box" id="successBox">
+          <span class="check">🥂</span>
+          <h3>Iscrizione inviata!</h3>
+          <p>Grazie per esserti iscritto. Riceverai presto una conferma via email con tutti i dettagli per il pagamento
+            e il menu della serata. A presto!</p>
+          <div style="margin-top: 2rem;">
+            <a href="index.html" class="btn btn-outline">Torna alla Home</a>
+          </div>
+        </div>
+
+        <!-- FORM -->
+        <div id="formWrapper">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="nome">Nome</label>
+              <input type="text" id="nome" name="nome" placeholder="Mario" required>
+            </div>
+            <div class="form-group">
+              <label for="cognome">Cognome</label>
+              <input type="text" id="cognome" name="cognome" placeholder="Rossi" required>
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="mario@gmail.com" required>
+            </div>
+            <div class="form-group">
+              <label for="telefono">Telefono</label>
+              <input type="tel" id="telefono" name="telefono" placeholder="+39 333 0000000">
+            </div>
+            <div class="form-group">
+              <label for="classe">Classe</label>
+              <select id="classe" name="classe" required>
+                <option value="" disabled selected>Seleziona classe</option>
+                <option value="4AC">4AC</option>
+                <option value="4AE">4AE</option>
+                <option value="4AI">4AI</option>
+                <option value="4AM">4AM</option>
+                <option value="4BE">4BE</option>
+                <option value="4BI">4BI</option>
+                <option value="4BM">4BM</option>
+                <option value="4CM">4CM</option>
+                <option value="5AC">5AC</option>
+                <option value="5AE">5AE</option>
+                <option value="5AI">5AI</option>
+                <option value="5AM">5AM</option>
+                <option value="5BI">5BI</option>
+                <option value="5BM">5BM</option>
+                <option value="5CI">5CI</option>
+                <option value="5CM">5CM</option>
+                <option value="docente">Docente</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="ruolo">Ruolo</label>
+              <select id="ruolo" name="ruolo" required>
+                <option value="" disabled selected>Seleziona</option>
+                <option value="studente">Studente</option>
+                <option value="docente">Docente</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label for="note">Note o richieste particolari</label>
+              <textarea id="note" name="note"
+                placeholder="Allergie alimentari, intolleranze, richieste specifiche..."></textarea>
+            </div>
+          </div>
+
+          <div class="checkbox-group">
+            <input type="checkbox" id="privacy" name="privacy" required>
+            <label for="privacy">Acconsento al trattamento dei dati personali ai sensi del GDPR per la gestione
+              dell'iscrizione all'evento scolastico.</label>
+          </div>
+
+          <div class="form-error" id="formError">Si è verificato un errore. Riprova o contatta l'organizzazione.</div>
+
+          <button class="form-submit" id="submitBtn" onclick="submitForm()">
+            <span id="submitText">Invia iscrizione</span>
+            <div class="spinner" id="spinner"></div>
+          </button>
+
+          <p class="form-note" style="text-align:center; margin-top:1rem;">
+            Il costo di partecipazione è di <strong style="color:var(--gold);">25€ a persona</strong>. Le istruzioni per
+            il pagamento verranno inviate via email.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">Cena delle Quinte e Quarte</div>
+    <p>ITIS Leonardo Da Vinci · Carpi · Classe 2026</p>
+    <p style="margin-top:0.5rem;">Ristorante Come Una Volta · Correggio · 26 Maggio 2026</p>
+  </footer>
+
+  <script>
+    // ── MAKE.COM WEBHOOK URL ──
+    const MAKE_WEBHOOK_URL = "https://hook.eu1.make.com/581hn8xwuq5n82foow7rfrx1223kb47z";
+
+    async function submitForm() {
+      const btn = document.getElementById('submitBtn');
+      const spinner = document.getElementById('spinner');
+      const submitText = document.getElementById('submitText');
+      const errorBox = document.getElementById('formError');
+
+      // Raccolta dati
+      const nome = document.getElementById('nome').value.trim();
+      const cognome = document.getElementById('cognome').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const telefono = document.getElementById('telefono').value.trim();
+      const classe = document.getElementById('classe').value;
+      const ruolo = document.getElementById('ruolo').value;
+      const note = document.getElementById('note').value.trim();
+      const privacy = document.getElementById('privacy').checked;
+
+      // Validazione base
+      if (!nome || !cognome || !email || !classe || !ruolo || !privacy) {
+        errorBox.textContent = 'Compila tutti i campi obbligatori e accetta la privacy policy.';
+        errorBox.style.display = 'block';
+        return;
+      }
+
+      errorBox.style.display = 'none';
+      btn.disabled = true;
+      submitText.textContent = 'Invio in corso...';
+      spinner.style.display = 'block';
+
+      const payload = {
+        nome, cognome, email, telefono, classe, ruolo, note,
+        timestamp: new Date().toISOString(),
+        evento: "Cena delle Quinte e Quarte 2026 — ITIS Da Vinci Carpi"
+      };
+
+      try {
+        const res = await fetch(MAKE_WEBHOOK_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        if (res.ok || res.status === 200) {
+          document.getElementById('formWrapper').style.display = 'none';
+          document.getElementById('successBox').style.display = 'block';
+          document.getElementById('successBox').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } else {
+          throw new Error('Risposta non OK: ' + res.status);
+        }
+      } catch (err) {
+        console.error(err);
+        errorBox.textContent = 'Errore di connessione. Controlla la tua rete e riprova.';
+        errorBox.style.display = 'block';
+        btn.disabled = false;
+        submitText.textContent = 'Invia iscrizione';
+        spinner.style.display = 'none';
+      }
+    }
+  </script>
+</body>
+
+</html>

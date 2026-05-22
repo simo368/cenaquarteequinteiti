@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conferma Iscrizione — Cena delle Quinte e Quarte</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Custom additional styles for confirmation status */
+    .status-container {
+      max-width: 580px;
+      margin: 2rem auto;
+      padding: 4rem 2rem;
+      border: 0.5px solid var(--border);
+      background: var(--bg2);
+      text-align: center;
+      position: relative;
+    }
+
+    .status-container::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60%;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+    }
+
+    .status-icon {
+      font-size: 4rem;
+      margin-bottom: 1.5rem;
+      display: inline-block;
+    }
+
+    .status-title {
+      font-family: var(--serif);
+      font-size: 2rem;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    .status-text {
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.7;
+      font-weight: 300;
+      margin-bottom: 2rem;
+    }
+
+    /* Spinner animation specifically for full screen/card loading */
+    .large-spinner {
+      width: 48px;
+      height: 48px;
+      border: 3px solid rgba(201, 168, 76, 0.1);
+      border-top-color: var(--gold);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 2rem auto;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo"><a href="index.html">ITIS Da Vinci · Carpi</a></div>
+    <ul class="nav-links">
+      <li><a href="index.html">L'evento</a></li>
+      <li><a href="dettagli.html">Dettagli</a></li>
+      <li><a href="iscriviti.html">Iscriviti</a></li>
+    </ul>
+  </nav>
+
+  <!-- CONFIRMATION PAGE CONTENT -->
+  <section class="inner-page-section">
+    <div class="container">
+
+      <div class="status-container">
+
+        <!-- STATE 1: LOADING (Default) -->
+        <div id="stateLoading">
+          <div class="large-spinner"></div>
+          <h2 class="status-title" style="color: var(--text);">Convalida in corso...</h2>
+          <p class="status-text">Stiamo elaborando la tua richiesta e confermando il tuo posto. Un attimo di pazienza.
+          </p>
+        </div>
+
+        <!-- STATE 2: SUCCESS -->
+        <div id="stateSuccess" style="display: none;">
+          <span class="status-icon">🥂</span>
+          <h2 class="status-title">Iscrizione Confermata!</h2>
+          <p class="status-text">
+            La tua presenza alla <strong>Cena delle Quinte e Quarte 2026</strong> è stata registrata e confermata con
+            successo
+            sul nostro foglio ufficiale! Riceverai a breve una mail con le indicazioni per il menu e la quota.
+          </p>
+          <a href="index.html" class="btn btn-gold">Torna alla Home</a>
+        </div>
+
+        <!-- STATE 3: ERROR -->
+        <div id="stateError" style="display: none;">
+          <span class="status-icon">⚠️</span>
+          <h2 class="status-title" style="color: #e07070;">Link non valido o scaduto</h2>
+          <p class="status-text" id="errorText">
+            Non siamo riusciti a convalidare la tua iscrizione. Assicurati di aver cliccato sul link corretto ricevuto
+            via email o contatta gli organizzatori.
+          </p>
+          <a href="index.html" class="btn btn-outline">Torna alla Home</a>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">Cena delle Quinte e Quarte</div>
+    <p>ITIS Leonardo Da Vinci · Carpi · Classe 2026</p>
+    <p style="margin-top:0.5rem;">Ristorante Come Una Volta · Correggio · 26 Maggio 2026</p>
+  </footer>
+
+  <script>
+    // ── MAKE.COM SECOND WEBHOOK URL (CONFERMA) ──
+    // Incolla qui il tuo SECONDO webhook URL creato su Make:
+    const MAKE_CONFIRM_WEBHOOK_URL = "https://hook.eu1.make.com/jlhux1a1jlf0419dx2p9oloewhvoajjk";
+
+    async function convalidaPresenza() {
+      const stateLoading = document.getElementById('stateLoading');
+      const stateSuccess = document.getElementById('stateSuccess');
+      const stateError = document.getElementById('stateError');
+      const errorText = document.getElementById('errorText');
+
+      // 1. Estrai i parametri dall'URL
+      const urlParams = new URLSearchParams(window.location.search);
+      const riga = urlParams.get('riga');
+      const nome = urlParams.get('nome') || "Studente";
+      const email = urlParams.get('email');
+
+      if (!riga) {
+        // Se non c'è parametro riga, mostra subito errore
+        stateLoading.style.display = 'none';
+        stateError.style.display = 'block';
+        errorText.textContent = "Parametro di conferma mancante. Impossibile individuare la tua prenotazione.";
+        return;
+      }
+
+      try {
+        // 2. Chiama il secondo webhook su Make
+        const response = await fetch(MAKE_CONFIRM_WEBHOOK_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ riga: riga, nome: nome, email: email })
+        });
+
+        if (response.ok || response.status === 200) {
+          // Successo
+          stateLoading.style.display = 'none';
+          stateSuccess.style.display = 'block';
+        } else {
+          throw new Error("Risposta server non valida: " + response.status);
+        }
+      } catch (error) {
+        console.error(error);
+        // Errore di rete o webhook fallito
+        stateLoading.style.display = 'none';
+        stateError.style.display = 'block';
+        errorText.textContent = "Si è verificato un errore durante la convalida. Riprova più tardi o contatta i rappresentanti.";
+      }
+    }
+
+    // Esegui la convalida all'apertura della pagina
+    window.onload = convalidaPresenza;
+  </script>
+</body>
+
+</html>
